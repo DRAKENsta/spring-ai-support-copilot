@@ -1,0 +1,17 @@
+server:
+  port: 8081
+
+copilot:
+  eval:
+    output: eval/results/latest.json
+  cache:
+    enabled: false
+  kafka:
+    consumer-group: kb-ingestion-eval
+
+spring:
+  main:
+    web-application-type: servlet
+  kafka:
+    consumer:
+      group-id: kb-ingestion-eval

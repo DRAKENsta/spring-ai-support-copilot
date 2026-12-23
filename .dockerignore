@@ -1,0 +1,8 @@
+target
+.git
+.idea
+eval/results
+loadtest/results
+terraform/.terraform
+**/.DS_Store
+README.md

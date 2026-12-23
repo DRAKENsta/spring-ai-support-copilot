@@ -1,0 +1,123 @@
+{
+  "product": "billing",
+  "tenantId": "ledgerly",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "How much does the Growth plan cost per month?",
+      "expectedDoc": "subscriptions-and-plans.md",
+      "mustContain": ["149"]
+    },
+    {
+      "id": "q2",
+      "question": "When do downgrades take effect?",
+      "expectedDoc": "subscriptions-and-plans.md",
+      "mustContain": ["next billing cycle"]
+    },
+    {
+      "id": "q3",
+      "question": "What is the first-subscription refund window?",
+      "expectedDoc": "refunds-and-credits.md",
+      "mustContain": ["14"]
+    },
+    {
+      "id": "q4",
+      "question": "How long do customers have to report a duplicate charge?",
+      "expectedDoc": "refunds-and-credits.md",
+      "mustContain": ["60"]
+    },
+    {
+      "id": "q5",
+      "question": "On which days does Ledgerly retry a failed payment?",
+      "expectedDoc": "dunning-and-failed-payments.md",
+      "mustContain": ["day 1", "day 3", "day 7"]
+    },
+    {
+      "id": "q6",
+      "question": "When is a workspace locked after failed payment?",
+      "expectedDoc": "dunning-and-failed-payments.md",
+      "mustContain": ["day 10"]
+    },
+    {
+      "id": "q7",
+      "question": "What invoice number pattern does Ledgerly use?",
+      "expectedDoc": "invoices-and-billing-cycle.md",
+      "mustContain": ["INV-"]
+    },
+    {
+      "id": "q8",
+      "question": "How do EU customers get reverse-charge VAT?",
+      "expectedDoc": "tax-and-vat.md",
+      "mustContain": ["VAT"]
+    },
+    {
+      "id": "q9",
+      "question": "Which header should webhook consumers verify?",
+      "expectedDoc": "webhooks.md",
+      "mustContain": ["Ledgerly-Signature"]
+    },
+    {
+      "id": "q10",
+      "question": "Who can change payment methods in a workspace?",
+      "expectedDoc": "account-access.md",
+      "mustContain": ["Owner"]
+    },
+    {
+      "id": "q11",
+      "question": "Can support collect a full card number over email?",
+      "expectedDoc": "payment-methods.md",
+      "mustContain": ["cannot"]
+    },
+    {
+      "id": "q12",
+      "question": "What is the capital of France?",
+      "expectedDoc": null,
+      "mustContain": [],
+      "expectRefusal": true
+    }
+  ],
+  "tickets": [
+    {
+      "id": "t1",
+      "subject": "Duplicate charge on INV-2026-000184",
+      "body": "I was billed twice for the same invoice. Please refund the duplicate.",
+      "expectedCategory": "BILLING",
+      "expectedTeam": "BILLING_OPS"
+    },
+    {
+      "id": "t2",
+      "subject": "Card declined and workspace locked",
+      "body": "Our Visa was declined and now we cannot send invoices. Please help restore access.",
+      "expectedCategory": "PAYMENT",
+      "expectedTeam": "PAYMENTS"
+    },
+    {
+      "id": "t3",
+      "subject": "VAT reverse charge not applied",
+      "body": "We entered a valid EU VAT ID but the invoice still shows VAT.",
+      "expectedCategory": "TAX",
+      "expectedTeam": "TAX"
+    },
+    {
+      "id": "t4",
+      "subject": "Need to downgrade from Scale to Growth",
+      "body": "Please downgrade our subscription at the next cycle.",
+      "expectedCategory": "SUBSCRIPTION",
+      "expectedTeam": "CUSTOMER_SUCCESS"
+    },
+    {
+      "id": "t5",
+      "subject": "Webhook signature failing",
+      "body": "Our API cannot verify Ledgerly-Signature and invoice.paid events are failing.",
+      "expectedCategory": "TECHNICAL",
+      "expectedTeam": "ENGINEERING"
+    },
+    {
+      "id": "t6",
+      "subject": "URGENT chargeback threat",
+      "body": "This is unacceptable. Refund us immediately or we will file a chargeback with our lawyer.",
+      "expectedCategory": "BILLING",
+      "expectedTeam": "BILLING_OPS"
+    }
+  ]
+}

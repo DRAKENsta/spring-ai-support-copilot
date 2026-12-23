@@ -1,0 +1,200 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: spring-ai-support-copilot
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/copilot}
+    username: ${SPRING_DATASOURCE_USERNAME:copilot}
+    password: ${SPRING_DATASOURCE_PASSWORD:copilot}
+    hikari:
+      maximum-pool-size: 10
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    placeholders:
+      embeddingDimensions: ${copilot.model.embedding-dimensions:768}
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+      repositories:
+        enabled: false
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: ${copilot.kafka.consumer-group:kb-ingestion}
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: dev.ledgerly.copilot.ingestion
+        spring.json.value.default.type: dev.ledgerly.copilot.ingestion.IngestionJobMessage
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 3
+    listener:
+      ack-mode: record
+  ai:
+    model:
+      chat: ${COPILOT_CHAT_PROVIDER:ollama}
+      embedding: ${COPILOT_EMBEDDING_PROVIDER:ollama}
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        options:
+          model: ${OLLAMA_CHAT_MODEL:llama3.2:3b}
+          temperature: 0.1
+          num-ctx: 4096
+      embedding:
+        options:
+          model: ${OLLAMA_EMBEDDING_MODEL:nomic-embed-text}
+    openai:
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+      api-key: ${OPENAI_API_KEY:not-used}
+      chat:
+        options:
+          model: ${OPENAI_CHAT_MODEL:gpt-4o-mini}
+          temperature: 0.1
+      embedding:
+        options:
+          model: ${OPENAI_EMBEDDING_MODEL:text-embedding-3-small}
+    vectorstore:
+      pgvector:
+        initialize-schema: false
+        schema-validation: true
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: ${copilot.model.embedding-dimensions:768}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when_authorized
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+        copilot.model.latency: true
+      percentiles:
+        http.server.requests: 0.5,0.95,0.99
+        copilot.model.latency: 0.5,0.95,0.99
+  tracing:
+    sampling:
+      probability: ${TRACING_SAMPLE_PROBABILITY:1.0}
+  otlp:
+    tracing:
+      endpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT:http://localhost:4318/v1/traces}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      chatModel:
+        sliding-window-size: 20
+        minimum-number-of-calls: 8
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 20s
+        permitted-number-of-calls-in-half-open-state: 3
+      embeddingModel:
+        sliding-window-size: 20
+        minimum-number-of-calls: 8
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 15s
+  retry:
+    instances:
+      chatModel:
+        max-attempts: 3
+        wait-duration: 400ms
+        exponential-backoff-multiplier: 2
+        retry-exceptions:
+          - org.springframework.web.client.ResourceAccessException
+          - java.io.IOException
+          - org.springframework.ai.retry.TransientAiException
+      embeddingModel:
+        max-attempts: 3
+        wait-duration: 250ms
+        retry-exceptions:
+          - org.springframework.web.client.ResourceAccessException
+          - java.io.IOException
+          - org.springframework.ai.retry.TransientAiException
+  timelimiter:
+    instances:
+      chatModel:
+        timeout-duration: 120s
+      embeddingModel:
+        timeout-duration: 30s
+
+copilot:
+  rag:
+    top-k: 5
+    similarity-threshold: 0.45
+    chunk-size: 900
+    chunk-overlap: 150
+    max-context-chars: 8000
+  cache:
+    enabled: true
+    ttl-seconds: 600
+    semantic-enabled: false
+    semantic-threshold: 0.95
+  rate-limit:
+    enabled: true
+    capacity: 60
+    refill-tokens: 60
+    refill-period-seconds: 60
+  limits:
+    max-question-chars: 2000
+    max-ticket-chars: 8000
+    max-upload-bytes: 5242880
+  model:
+    chat-model: ${OLLAMA_CHAT_MODEL:llama3.2:3b}
+    embedding-model: ${OLLAMA_EMBEDDING_MODEL:nomic-embed-text}
+    embedding-dimensions: ${COPILOT_EMBEDDING_DIMENSIONS:768}
+    input-token-price-per-1k: ${COPILOT_INPUT_TOKEN_PRICE:0.0}
+    output-token-price-per-1k: ${COPILOT_OUTPUT_TOKEN_PRICE:0.0}
+    timeout-ms: 120000
+  kafka:
+    ingestion-topic: kb.ingestion.jobs
+    ingestion-dlt: kb.ingestion.jobs.DLT
+    consumer-group: kb-ingestion
+
+logging:
+  level:
+    root: INFO
+    dev.ledgerly.copilot: INFO
+    org.springframework.ai: INFO

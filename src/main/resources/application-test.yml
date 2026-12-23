@@ -1,0 +1,38 @@
+spring:
+  ai:
+    model:
+      chat: none
+      embedding: none
+    vectorstore:
+      pgvector:
+        initialize-schema: false
+        schema-validation: true
+        dimensions: 768
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    placeholders:
+      embeddingDimensions: 768
+  kafka:
+    listener:
+      auto-startup: true
+
+copilot:
+  rag:
+    similarity-threshold: 0.20
+  cache:
+    enabled: true
+    ttl-seconds: 60
+  rate-limit:
+    enabled: true
+    capacity: 20
+    refill-tokens: 20
+    refill-period-seconds: 60
+  model:
+    embedding-dimensions: 768
+    timeout-ms: 15000
+
+logging:
+  level:
+    dev.ledgerly.copilot: DEBUG

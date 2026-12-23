@@ -1,0 +1,195 @@
+{
+  "generatedAt" : "2026-12-23T20:37:02.197492171Z",
+  "retrievalHitRateAt5" : 1.0,
+  "retrievalHits" : 11,
+  "retrievalTotal" : 11,
+  "answerRelevancePassRate" : 0.18181818181818182,
+  "answerFaithfulnessPassRate" : 0.7272727272727273,
+  "lexicalMatchRate" : 1.0,
+  "refusalCorrect" : 1,
+  "triageAccuracy" : 0.6666666666666666,
+  "triageCorrect" : 4,
+  "triageTotal" : 6,
+  "questions" : [ {
+    "id" : "q1",
+    "question" : "How much does the Growth plan cost per month?",
+    "retrievalHit" : true,
+    "refused" : false,
+    "answer" : "The Growth plan costs **$149 per month**.\n\n[subscriptions-and-plans.md chunk 1]",
+    "topScore" : 0.6841362416744232,
+    "lexicalMatch" : true,
+    "relevant" : true,
+    "relevancyJudge" : "YES",
+    "faithful" : true,
+    "faithfulnessJudge" : "YES"
+  }, {
+    "id" : "q2",
+    "question" : "When do downgrades take effect?",
+    "retrievalHit" : true,
+    "refused" : false,
+    "answer" : "Downgrades take effect at the beginning of the next billing cycle.\n\n[subscriptions-and-plans.md chunk 1]",
+    "topScore" : 0.5118965804576874,
+    "lexicalMatch" : true,
+    "relevant" : false,
+    "relevancyJudge" : "NO",
+    "faithful" : false,
+    "faithfulnessJudge" : "NO"
+  }, {
+    "id" : "q3",
+    "question" : "What is the first-subscription refund window?",
+    "retrievalHit" : true,
+    "refused" : false,
+    "answer" : "The first-subscription refund window is 14 days.\n\n[refunds-and-credits.md chunk 1]",
+    "topScore" : 0.7322669625282288,
+    "lexicalMatch" : true,
+    "relevant" : true,
+    "relevancyJudge" : "YES",
+    "faithful" : true,
+    "faithfulnessJudge" : "YES"
+  }, {
+    "id" : "q4",
+    "question" : "How long do customers have to report a duplicate charge?",
+    "retrievalHit" : true,
+    "refused" : false,
+    "answer" : "Customers must report a suspected duplicate charge within **60 days** of the charge.\n\n[refunds-and-credits.md chunk 0]",
+    "topScore" : 0.6965965330600739,
+    "lexicalMatch" : true,
+    "relevant" : false,
+    "relevancyJudge" : "NO",
+    "faithful" : true,
+    "faithfulnessJudge" : "YES"
+  }, {
+    "id" : "q5",
+    "question" : "On which days does Ledgerly retry a failed payment?",
+    "retrievalHit" : true,
+    "refused" : false,
+    "answer" : "Ledgerly retries a failed payment on day 1, day 3, and day 7 after the original due date.\n\n[subscriptions-and-plans.md chunk 1]",
+    "topScore" : 0.7890141308307648,
+    "lexicalMatch" : true,
+    "relevant" : false,
+    "relevancyJudge" : "NO",
+    "faithful" : true,
+    "faithfulnessJudge" : "YES"
+  }, {
+    "id" : "q6",
+    "question" : "When is a workspace locked after failed payment?",
+    "retrievalHit" : true,
+    "refused" : false,
+    "answer" : "If payment is still outstanding on **day 10**, the workspace is locked: invoice sending is disabled, but historical invoices remain readable.\n\n[account-access.md (chunk 0)]",
+    "topScore" : 0.7476084530353546,
+    "lexicalMatch" : true,
+    "relevant" : false,
+    "relevancyJudge" : "NO",
+    "faithful" : true,
+    "faithfulnessJudge" : "YES"
+  }, {
+    "id" : "q7",
+    "question" : "What invoice number pattern does Ledgerly use?",
+    "retrievalHit" : true,
+    "refused" : false,
+    "answer" : "Invoice numbers follow the pattern `INV-YYYY-NNNNNN`.\n\n[invoices-and-billing-cycle.md chunk 0]",
+    "topScore" : 0.7218166589736938,
+    "lexicalMatch" : true,
+    "relevant" : false,
+    "relevancyJudge" : "NO",
+    "faithful" : true,
+    "faithfulnessJudge" : "YES"
+  }, {
+    "id" : "q8",
+    "question" : "How do EU customers get reverse-charge VAT?",
+    "retrievalHit" : true,
+    "refused" : false,
+    "answer" : "EU customers can enter a VAT ID in Settings → Billing → Tax. If the VAT ID is valid in VIES, Ledgerly applies the **reverse-charge** mechanism and invoices VAT at 0%. [tax-and-vat.md chunk 0]",
+    "topScore" : 0.7533319890499115,
+    "lexicalMatch" : true,
+    "relevant" : false,
+    "relevancyJudge" : "NO",
+    "faithful" : true,
+    "faithfulnessJudge" : "YES"
+  }, {
+    "id" : "q9",
+    "question" : "Which header should webhook consumers verify?",
+    "retrievalHit" : true,
+    "refused" : false,
+    "answer" : "[webhooks.md chunk 1]\n\nThe `Ledgerly-Signature` header.",
+    "topScore" : 0.6664360463619232,
+    "lexicalMatch" : true,
+    "relevant" : false,
+    "relevancyJudge" : "NO",
+    "faithful" : false,
+    "faithfulnessJudge" : "NO"
+  }, {
+    "id" : "q10",
+    "question" : "Who can change payment methods in a workspace?",
+    "retrievalHit" : true,
+    "refused" : false,
+    "answer" : "Only **Owner** and **Admin** can change payment methods in a workspace.\n\n[account-access.md chunk 0]",
+    "topScore" : 0.6760044693946838,
+    "lexicalMatch" : true,
+    "relevant" : false,
+    "relevancyJudge" : "NO",
+    "faithful" : false,
+    "faithfulnessJudge" : "NO"
+  }, {
+    "id" : "q11",
+    "question" : "Can support collect a full card number over email?",
+    "retrievalHit" : true,
+    "refused" : false,
+    "answer" : "According to the payment-methods.md (chunk 0), Support cannot collect full card numbers over email or chat.",
+    "topScore" : 0.612285703420639,
+    "lexicalMatch" : true,
+    "relevant" : false,
+    "relevancyJudge" : "NO",
+    "faithful" : true,
+    "faithfulnessJudge" : "YES"
+  }, {
+    "id" : "q12",
+    "question" : "What is the capital of France?",
+    "retrievalHit" : true,
+    "refused" : true,
+    "answer" : "I don't have enough information in the knowledge base to answer that."
+  } ],
+  "tickets" : [ {
+    "id" : "t1",
+    "category" : "BILLING",
+    "team" : "BILLING_OPS",
+    "priority" : "MEDIUM",
+    "fallbackUsed" : false,
+    "correct" : true
+  }, {
+    "id" : "t2",
+    "category" : "PAYMENT",
+    "team" : "PAYMENTS",
+    "priority" : "MEDIUM",
+    "fallbackUsed" : false,
+    "correct" : true
+  }, {
+    "id" : "t3",
+    "category" : "BILLING",
+    "team" : "BILLING_OPS",
+    "priority" : "MEDIUM",
+    "fallbackUsed" : false,
+    "correct" : false
+  }, {
+    "id" : "t4",
+    "category" : "SUBSCRIPTION",
+    "team" : "CUSTOMER_SUCCESS",
+    "priority" : "MEDIUM",
+    "fallbackUsed" : false,
+    "correct" : true
+  }, {
+    "id" : "t5",
+    "category" : "BILLING",
+    "team" : "BILLING_OPS",
+    "priority" : "MEDIUM",
+    "fallbackUsed" : false,
+    "correct" : false
+  }, {
+    "id" : "t6",
+    "category" : "BILLING",
+    "team" : "BILLING_OPS",
+    "priority" : "URGENT",
+    "fallbackUsed" : true,
+    "correct" : true
+  } ]
+}

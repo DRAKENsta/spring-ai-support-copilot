@@ -1,0 +1,100 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: loadtest/rate-limit.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 4 max VUs, 50s max duration (incl. graceful stop):
+              * default: 4 looping VUs for 20s (gracefulStop: 30s)
+
+
+running (01.0s), 4/4 VUs, 2517 complete and 0 interrupted iterations
+default   [   5% ] 4 VUs  01.0s/20s
+
+running (02.0s), 4/4 VUs, 7103 complete and 0 interrupted iterations
+default   [  10% ] 4 VUs  02.0s/20s
+
+running (03.0s), 4/4 VUs, 11347 complete and 0 interrupted iterations
+default   [  15% ] 4 VUs  03.0s/20s
+
+running (04.0s), 4/4 VUs, 15430 complete and 0 interrupted iterations
+default   [  20% ] 4 VUs  04.0s/20s
+
+running (05.0s), 4/4 VUs, 19844 complete and 0 interrupted iterations
+default   [  25% ] 4 VUs  05.0s/20s
+
+running (06.0s), 4/4 VUs, 24050 complete and 0 interrupted iterations
+default   [  30% ] 4 VUs  06.0s/20s
+
+running (07.0s), 4/4 VUs, 28769 complete and 0 interrupted iterations
+default   [  35% ] 4 VUs  07.0s/20s
+
+running (08.0s), 4/4 VUs, 33572 complete and 0 interrupted iterations
+default   [  40% ] 4 VUs  08.0s/20s
+
+running (09.0s), 4/4 VUs, 38083 complete and 0 interrupted iterations
+default   [  45% ] 4 VUs  09.0s/20s
+
+running (10.0s), 4/4 VUs, 42092 complete and 0 interrupted iterations
+default   [  50% ] 4 VUs  10.0s/20s
+
+running (11.0s), 4/4 VUs, 45235 complete and 0 interrupted iterations
+default   [  55% ] 4 VUs  11.0s/20s
+
+running (12.0s), 4/4 VUs, 49733 complete and 0 interrupted iterations
+default   [  60% ] 4 VUs  12.0s/20s
+
+running (13.0s), 4/4 VUs, 52771 complete and 0 interrupted iterations
+default   [  65% ] 4 VUs  13.0s/20s
+
+running (14.0s), 4/4 VUs, 57494 complete and 0 interrupted iterations
+default   [  70% ] 4 VUs  14.0s/20s
+
+running (15.0s), 4/4 VUs, 62298 complete and 0 interrupted iterations
+default   [  75% ] 4 VUs  15.0s/20s
+
+running (16.0s), 4/4 VUs, 66944 complete and 0 interrupted iterations
+default   [  80% ] 4 VUs  16.0s/20s
+
+running (17.0s), 4/4 VUs, 71456 complete and 0 interrupted iterations
+default   [  85% ] 4 VUs  17.0s/20s
+
+running (18.0s), 4/4 VUs, 76129 complete and 0 interrupted iterations
+default   [  90% ] 4 VUs  18.0s/20s
+
+running (19.0s), 4/4 VUs, 80777 complete and 0 interrupted iterations
+default   [  95% ] 4 VUs  19.0s/20s
+
+running (20.0s), 4/4 VUs, 85367 complete and 0 interrupted iterations
+default   [ 100% ] 4 VUs  20.0s/20s
+
+     ✓ 200 or 429
+
+     checks.........................: 100.00% 85381 out of 85381
+     data_received..................: 29 MB   1.4 MB/s
+     data_sent......................: 22 MB   1.1 MB/s
+     http_req_blocked...............: avg=4.82µs   min=638ns    med=2.04µs   max=3.18ms   p(90)=3.02µs   p(95)=3.61µs  
+     http_req_connecting............: avg=1.45µs   min=0s       med=0s       max=1.09ms   p(90)=0s       p(95)=0s      
+     http_req_duration..............: avg=837.46µs min=245.22µs med=724.31µs max=435ms    p(90)=1.14ms   p(95)=1.38ms  
+       { expected_response:true }...: avg=224.96ms min=65.65ms  med=226.34ms max=435ms    p(90)=368.88ms p(95)=401.94ms
+     http_req_failed................: 99.99%  85375 out of 85381
+     http_req_receiving.............: avg=34.85µs  min=5µs      med=26.7µs   max=7.04ms   p(90)=48.37µs  p(95)=84.57µs 
+     http_req_sending...............: avg=12.25µs  min=2.39µs   med=8.71µs   max=3.63ms   p(90)=14.42µs  p(95)=20.65µs 
+     http_req_tls_handshaking.......: avg=0s       min=0s       med=0s       max=0s       p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=790.35µs min=228.55µs med=679.86µs max=434.54ms p(90)=1.08ms   p(95)=1.31ms  
+     http_reqs......................: 85381   4268.810011/s
+     iteration_duration.............: avg=928.63µs min=288.36µs med=811.07µs max=435.1ms  p(90)=1.25ms   p(95)=1.51ms  
+     iterations.....................: 85381   4268.810011/s
+     rate_allowed...................: 6       0.299983/s
+     rate_limited...................: 85375   4268.510028/s
+     vus............................: 4       min=4              max=4
+     vus_max........................: 4       min=4              max=4
+
+
+running (20.0s), 0/4 VUs, 85381 complete and 0 interrupted iterations
+default ✓ [ 100% ] 4 VUs  20s
