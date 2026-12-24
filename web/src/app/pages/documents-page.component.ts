@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -70,6 +70,7 @@ import { DocumentResponse } from '../core/models';
       </table>
     </section>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`
     .lede, .status { color: #64748b; }
     .upload { display: flex; gap: 12px; align-items: center; padding: 16px; margin: 16px 0; flex-wrap: wrap; }

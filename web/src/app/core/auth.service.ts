@@ -2,6 +2,7 @@ import { Injectable, computed, signal } from '@angular/core';
 import { AuthConfig, OAuthService } from 'angular-oauth2-oidc';
 import { environment } from '../../environments/environment';
 import { decodeJwt, rolesFromToken } from './jwt';
+import { stripOidcQueryFromLocation } from './oidc-url';
 
 const authConfig: AuthConfig = {
   issuer: environment.issuer,
@@ -43,6 +44,7 @@ export class AuthService {
     this.oauth.configure(authConfig);
     await this.oauth.loadDiscoveryDocumentAndTryLogin();
     this.authenticated.set(this.oauth.hasValidAccessToken());
+    stripOidcQueryFromLocation();
     this.ready.set(true);
   }
 

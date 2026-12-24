@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -26,14 +26,15 @@ import { AuthService } from '../core/auth.service';
       <router-outlet />
     </main>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`
     .top {
       background: #0f172a;
       color: #f8fafc;
       gap: 8px;
-      --mdc-text-button-label-text-color: #f8fafc;
-      --mdc-outlined-button-label-text-color: #f8fafc;
-      --mdc-outlined-button-outline-color: #94a3b8;
+      --mat-button-text-label-text-color: #f8fafc;
+      --mat-button-outlined-label-text-color: #f8fafc;
+      --mat-button-outlined-outline-color: #94a3b8;
     }
     .brand { font-weight: 600; margin-right: 16px; }
     nav { display: flex; gap: 4px; }

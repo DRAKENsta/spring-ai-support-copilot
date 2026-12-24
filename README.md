@@ -284,16 +284,24 @@ Keeping `X-API-Key` avoids breaking service callers, but it is a second credenti
 
 ```bash
 mvn verify
-cd web && npm ci && npm test -- --watch=false --browsers=ChromeHeadlessCI && npm run build
+cd web && npm ci && npm audit --omit=dev --audit-level=high && npm test -- --watch=false --browsers=ChromeHeadlessCI && npm run build
 ```
 
 31 Java tests, 0 failures: 22 unit tests and 9 Testcontainers integration tests. Unit tests cover chunking, cache keys, prompt-guard heuristics, parsing, triage validation/fallback, yes/no judge parsing, and Keycloak role mapping. The integration tests start pgvector, Redis, and Kafka with Testcontainers, stub the chat and embedding models, and mint local JWTs. They cover 401 without credentials, 403 when an agent uploads a document, 200 for agent Q&A and admin listing, a token without `tenant_id`, cross-tenant document and retrieval isolation, the service API-key path, and public health/Prometheus.
 
-5 Angular unit tests cover JWT claim parsing, the admin guard, citation rendering, and the app shell.
+7 Angular unit tests cover JWT claim parsing, the admin guard, citation rendering, the app shell, and removal of the Keycloak `iss` callback parameter. The UI is Angular 22. `npm audit --omit=dev` and the full `npm audit` both report 0 vulnerabilities. CI fails the build if a high or critical production advisory appears.
 
 ## AWS
 
 `terraform/` describes ECS Fargate, RDS PostgreSQL, ElastiCache Redis, optional MSK, and optional Bedrock IAM. Kafka is off by default in cloud: a Postgres outbox is enough until ingestion volume needs a broker. `terraform validate` is the intended check; do not apply unless you want billable resources. The task definition still expects an OpenAI-compatible endpoint; Bedrock IAM is prepared, and a Bedrock Spring AI starter is left as follow-up work. Keycloak is part of the local compose stack; the Terraform module does not yet provision an identity provider.
+
+## Known gaps
+
+- The eval harness still calls services in-process, so its scores are the 2026-12-23 measurements and it does not go through the HTTP auth filter.
+- Terraform does not provision Keycloak or another identity provider.
+- Local Keycloak runs in `start-dev` with demo passwords. The `copilot-cli` password grant is for local scripts and k6 only.
+- Triage on CPU-only Ollama can take tens of seconds, and the 3B model's category and team labels still vary.
+- `npm audit` is clean on the current Angular 22 lockfile. Two transitive build-tool packages, `http-proxy-middleware` and `terser`, are pinned forward with npm `overrides` until `@angular-devkit/build-angular` publishes those patched versions itself.
 
 ## What I would do next
 

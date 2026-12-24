@@ -1,6 +1,6 @@
 # Ledgerly Support Copilot UI
 
-Angular 19 single-page app for Keycloak sign-in, knowledge-base Q&A, ticket triage, and admin document ingestion.
+Angular 22 single-page app for Keycloak sign-in, knowledge-base Q&A, ticket triage, and admin document ingestion.
 
 ```bash
 npm ci

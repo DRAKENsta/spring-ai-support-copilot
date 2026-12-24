@@ -20,7 +20,7 @@ describe('adminGuard', () => {
       ],
     }).compileComponents();
 
-    const result = await TestBed.runInInjectionContext(() => adminGuard({} as never, {} as never));
+    const result = await TestBed.runInInjectionContext(() => adminGuard({} as never, { url: '/documents' } as never));
     const router = TestBed.inject(Router);
     expect(router.serializeUrl(result as never)).toBe('/qa');
   });
