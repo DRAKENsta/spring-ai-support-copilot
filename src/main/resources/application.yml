@@ -57,6 +57,11 @@ spring:
       retries: 3
     listener:
       ack-mode: record
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8180/realms/ledgerly}
   ai:
     model:
       chat: ${COPILOT_CHAT_PROVIDER:ollama}
@@ -192,6 +197,8 @@ copilot:
     ingestion-topic: kb.ingestion.jobs
     ingestion-dlt: kb.ingestion.jobs.DLT
     consumer-group: kb-ingestion
+  security:
+    issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8180/realms/ledgerly}
 
 logging:
   level:

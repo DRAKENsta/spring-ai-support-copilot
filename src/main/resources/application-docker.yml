@@ -12,6 +12,12 @@ spring:
   ai:
     ollama:
       base-url: http://ollama:11434
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8180/realms/ledgerly}
+          jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:http://keycloak:8080/realms/ledgerly/protocol/openid-connect/certs}
 
 management:
   otlp:

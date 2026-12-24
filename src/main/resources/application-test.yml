@@ -17,6 +17,9 @@ spring:
   kafka:
     listener:
       auto-startup: true
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.security.oauth2.resource.servlet.OAuth2ResourceServerAutoConfiguration
 
 copilot:
   rag:

@@ -30,6 +30,9 @@ public class ApiKeyEntity {
     @Column(nullable = false)
     private boolean enabled;
 
+    @Column(nullable = false, length = 120)
+    private String roles = "ADMIN";
+
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
@@ -79,6 +82,14 @@ public class ApiKeyEntity {
 
     public void setEnabled(boolean enabled) {
         this.enabled = enabled;
+    }
+
+    public String getRoles() {
+        return roles;
+    }
+
+    public void setRoles(String roles) {
+        this.roles = roles;
     }
 
     public Instant getCreatedAt() {

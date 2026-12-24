@@ -12,6 +12,7 @@ public class CopilotProperties {
     private final Model model = new Model();
     private final KafkaTopics kafka = new KafkaTopics();
     private final Eval eval = new Eval();
+    private final Security security = new Security();
 
     public Rag getRag() {
         return rag;
@@ -39,6 +40,10 @@ public class CopilotProperties {
 
     public Eval getEval() {
         return eval;
+    }
+
+    public Security getSecurity() {
+        return security;
     }
 
     public static class Rag {
@@ -320,6 +325,18 @@ public class CopilotProperties {
 
         public void setOutput(String output) {
             this.output = output;
+        }
+    }
+
+    public static class Security {
+        private String issuerUri = "http://localhost:8180/realms/ledgerly";
+
+        public String getIssuerUri() {
+            return issuerUri;
+        }
+
+        public void setIssuerUri(String issuerUri) {
+            this.issuerUri = issuerUri;
         }
     }
 }

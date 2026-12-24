@@ -4,11 +4,9 @@ import dev.ledgerly.copilot.api.dto.DocumentResponse;
 import dev.ledgerly.copilot.api.dto.IngestAcceptedResponse;
 import dev.ledgerly.copilot.api.dto.JobResponse;
 import dev.ledgerly.copilot.document.DocumentService;
-import dev.ledgerly.copilot.security.ApiKeyAuthFilter;
-import dev.ledgerly.copilot.security.ApiKeyPrincipal;
+import dev.ledgerly.copilot.security.CallerResolver;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -30,49 +28,46 @@ import java.util.UUID;
 public class DocumentController {
 
     private final DocumentService documentService;
+    private final CallerResolver callerResolver;
 
-    public DocumentController(DocumentService documentService) {
+    public DocumentController(DocumentService documentService, CallerResolver callerResolver) {
         this.documentService = documentService;
+        this.callerResolver = callerResolver;
     }
 
     @PostMapping(value = "/documents", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.ACCEPTED)
     @Operation(summary = "Upload a document and enqueue asynchronous ingestion")
-    public IngestAcceptedResponse upload(HttpServletRequest request,
-                                         @RequestParam("file") MultipartFile file,
+    public IngestAcceptedResponse upload(@RequestParam("file") MultipartFile file,
                                          @RequestParam(value = "title", required = false) String title,
                                          @RequestParam(value = "product", defaultValue = "billing") String product) {
-        return documentService.ingest(principal(request).tenantId(), product, title, file);
+        return documentService.ingest(callerResolver.tenantId(), product, title, file);
     }
 
     @GetMapping("/documents")
-    public List<DocumentResponse> list(HttpServletRequest request) {
-        return documentService.list(principal(request).tenantId());
+    public List<DocumentResponse> list() {
+        return documentService.list(callerResolver.tenantId());
     }
 
     @GetMapping("/documents/{id}")
-    public DocumentResponse get(HttpServletRequest request, @PathVariable UUID id) {
-        return documentService.get(principal(request).tenantId(), id);
+    public DocumentResponse get(@PathVariable UUID id) {
+        return documentService.get(callerResolver.tenantId(), id);
     }
 
     @PostMapping("/documents/{id}/reindex")
     @ResponseStatus(HttpStatus.ACCEPTED)
-    public IngestAcceptedResponse reindex(HttpServletRequest request, @PathVariable UUID id) {
-        return documentService.reindex(principal(request).tenantId(), id);
+    public IngestAcceptedResponse reindex(@PathVariable UUID id) {
+        return documentService.reindex(callerResolver.tenantId(), id);
     }
 
     @DeleteMapping("/documents/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(HttpServletRequest request, @PathVariable UUID id) {
-        documentService.delete(principal(request).tenantId(), id);
+    public void delete(@PathVariable UUID id) {
+        documentService.delete(callerResolver.tenantId(), id);
     }
 
     @GetMapping("/ingestion-jobs/{id}")
-    public JobResponse job(HttpServletRequest request, @PathVariable UUID id) {
-        return documentService.getJob(principal(request).tenantId(), id);
-    }
-
-    private ApiKeyPrincipal principal(HttpServletRequest request) {
-        return (ApiKeyPrincipal) request.getAttribute(ApiKeyAuthFilter.ATTR);
+    public JobResponse job(@PathVariable UUID id) {
+        return documentService.getJob(callerResolver.tenantId(), id);
     }
 }

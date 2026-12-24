@@ -1,4 +1,8 @@
 target/
+web/node_modules/
+web/dist/
+web/.angular/
+web/coverage/
 !.mvn/wrapper/maven-wrapper.jar
 .idea/
 *.iml

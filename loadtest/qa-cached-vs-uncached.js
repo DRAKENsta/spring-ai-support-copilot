@@ -27,24 +27,40 @@ export const options = {
 };
 
 const BASE = __ENV.BASE_URL || 'http://localhost:8080';
-const KEY = __ENV.API_KEY || 'loadtest-key-ledgerly';
+const KEYCLOAK = __ENV.KEYCLOAK_URL || 'http://localhost:8180';
+const USER = __ENV.KC_USER || 'loadtest';
+const PASSWORD = __ENV.KC_PASSWORD || 'loadtest';
 
-function headers() {
-  return { headers: { 'Content-Type': 'application/json', 'X-API-Key': KEY } };
+export function setup() {
+  const res = http.post(
+    `${KEYCLOAK}/realms/ledgerly/protocol/openid-connect/token`,
+    {
+      grant_type: 'password',
+      client_id: 'copilot-cli',
+      username: USER,
+      password: PASSWORD,
+    },
+  );
+  check(res, { 'token 200': (r) => r.status === 200 });
+  return { token: res.json('access_token') };
 }
 
-export function uncachedAsk() {
+function headers(token) {
+  return { headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` } };
+}
+
+export function uncachedAsk(data) {
   const q = `How long is the refund window? unique=${__VU}-${__ITER}-${Date.now()}`;
-  const res = http.post(`${BASE}/api/v1/qa`, JSON.stringify({ question: q, product: 'billing' }), headers());
+  const res = http.post(`${BASE}/api/v1/qa`, JSON.stringify({ question: q, product: 'billing' }), headers(data.token));
   uncached.add(res.timings.duration);
   check(res, { 'uncached 200': (r) => r.status === 200 });
 }
 
-export function cachedAsk() {
+export function cachedAsk(data) {
   const res = http.post(
     `${BASE}/api/v1/qa`,
     JSON.stringify({ question: 'How long is the first-subscription refund window?', product: 'billing' }),
-    headers(),
+    headers(data.token),
   );
   cached.add(res.timings.duration);
   check(res, { 'cached 200': (r) => r.status === 200 });
